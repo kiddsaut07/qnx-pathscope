@@ -366,3 +366,18 @@ The test suite uses fixtures and temporary directories only. It does not require
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Technical demonstration
+
+<p align="center">
+  <a href="docs/media/qnx-pathscope-demo.mp4">
+    <img src="docs/assets/qnx-pathscope-flow.svg" alt="Watch the QNX PathScope technical simulation" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/media/qnx-pathscope-demo.mp4"><strong>▶ Watch the 1080p technical demonstration</strong></a>
+  · <a href="docs/media/qnx-pathscope-demo.srt">English subtitles</a>
+</p>
+
+The demonstration is an **AI-generated reconstructed simulation**, not a recording of physical or virtual QNX hardware.

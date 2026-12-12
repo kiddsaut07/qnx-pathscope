@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:05,666
+On QNX Neutrino, multiple Resource Managers can register pathname prefixes in a shared namespace.
+
+1
+00:00:05,666 --> 00:00:11,333
+Understanding which registrations are relevant to a request, and what evidence supports that conclusion,
+
+1
+00:00:11,333 --> 00:00:17,000
+is an important systems-debugging challenge.
+
+2
+00:00:17,000 --> 00:00:24,500
+PathScope follows a host-based architecture. Runtime information is collected from a QNX target and
+
+2
+00:00:24,500 --> 00:00:32,000
+transferred to a Linux workstation, where PathScope analyzes pathname registrations and available process evidence.
+
+3
+00:00:32,000 --> 00:00:40,000
+The first step takes place on the QNX target. PathScope's intended workflow begins with
+
+3
+00:00:40,000 --> 00:00:48,000
+gathering pathname-space information and identifying the processes associated with registered mountpoints.
+
+4
+00:00:48,000 --> 00:00:57,666
+QNX provides a native diagnostic workflow for inspecting pathname mountpoints and identifying their owning
+
+4
+00:00:57,666 --> 00:01:07,333
+processes. PathScope is designed to turn this kind of information into a more structured
+
+4
+00:01:07,333 --> 00:01:17,000
+investigation workflow.
+
+5
+00:01:17,000 --> 00:01:22,000
+The project includes a read-oriented shell collector designed to gather target information into a
+
+5
+00:01:22,000 --> 00:01:27,000
+structured snapshot. The snapshot can then be transferred to the Linux host for further
+
+5
+00:01:27,000 --> 00:01:32,000
+analysis. Live execution on a QNX 8.0 target remains a validation step.
+
+6
+00:01:32,000 --> 00:01:41,333
+On the Linux host, PathScope parses the registration manifest and analyzes the requested pathname.
+
+6
+00:01:41,333 --> 00:01:50,666
+In this example, it identifies three relevant registrations and ranks log-manager as the inferred
+
+6
+00:01:50,666 --> 00:01:59,999
+candidate for the exact path.
+
+7
+00:02:00,000 --> 00:02:05,333
+PathScope also reports duplicate and nested registrations. These are structural findings that help developers
+
+7
+00:02:05,333 --> 00:02:10,666
+investigate potentially ambiguous namespace layouts. An overlap is not automatically treated as a system
+
+7
+00:02:10,666 --> 00:02:16,000
+defect.
+
+8
+00:02:16,000 --> 00:02:22,000
+PathScope can also import snapshot fixtures and correlate mount entries with available process information.
+
+8
+00:02:22,000 --> 00:02:28,000
+This example uses synthetic data to demonstrate the correlation workflow; it is not represented
+
+8
+00:02:28,000 --> 00:02:34,000
+as a capture from a real QNX device.
+
+9
+00:02:34,000 --> 00:02:39,500
+Results are available in terminal, JSON, and HTML formats, supporting direct inspection and further
+
+9
+00:02:39,500 --> 00:02:45,000
+development workflows.
+
+10
+00:02:45,000 --> 00:02:51,000
+QNX PathScope is designed to make pathname-space investigation clearer, more structured, and more transparent.
+
+10
+00:02:51,000 --> 00:02:57,000
+Its guiding principle is simple: evidence before assumptions.
