@@ -126,105 +126,146 @@ def scene_problem(draw, t, title):
 
 def scene_machines(draw, t, title):
     header(draw, title, 2)
-    rounded(draw, (70, 180, 760, 760), 24, (12, 18, 32), (51, 65, 85), 2)
-    rounded(draw, (1160, 180, 1850, 760), 24, (12, 18, 32), (51, 65, 85), 2)
-    text(draw, (415, 230), "SIMULATED EMBEDDED TARGET", 24, VIOLET, True, False, "mm")
-    text(draw, (120, 330), "QNX NEUTRINO 8.0", 38, WHITE, True)
-    text(draw, (120, 390), "/proc/mount", 28, CYAN, True, True)
-    text(draw, (120, 440), "pidin", 28, CYAN, True, True)
-    text(draw, (1505, 230), "DEVELOPMENT WORKSTATION", 24, BLUE, True, False, "mm")
-    text(draw, (120, 330), "QNX NEUTRINO 8.0", 38, WHITE, True)
-    text(draw, (120, 390), "/proc/mount", 28, CYAN, True, True)
-    text(draw, (120, 440), "pidin", 28, CYAN, True, True)
-    text(draw, (1505, 230), "DEVELOPMENT WORKSTATION", 24, BLUE, True, False, "mm")
-    text(draw, (1210, 330), "Linux / Kali", 38, WHITE, True)
-    text(draw, (1210, 390), "Python 3.10+", 28, GREEN, True, True)
-    text(draw, (1210, 440), "PathScope CLI", 28, GREEN, True, True)
-    draw.line((760, 470, 1160, 470), fill=BLUE, width=7)
-    offset = int((t % 2.0) / 2.0 * 400)
-    draw.ellipse((800 + offset, 461, 816 + offset, 477), fill=CYAN)
-    text(draw, (960, 520), "snapshot JSON", 21, MUTED, True, True, "mm")
-    text(draw, (70, 820), "Collect on target", 30, VIOLET, True)
-    text(draw, (1160, 820), "Analyze on host", 30, BLUE, True)
-    persistent_labels(draw)
+
+    # Distinct machine surfaces: QNX text console vs Kali graphical terminal.
+    draw.rounded_rectangle((70, 170, 810, 780), 24, fill=(2, 6, 23), outline=(56,189,248), width=3)
+    draw.rounded_rectangle((1110, 170, 1850, 780), 24, fill=(17,24,39), outline=(52,211,153), width=3)
+
+    text(draw, (440, 205), "QNX NEUTRINO 8.0 TARGET", 24, CYAN, True, False, "mm")
+    text(draw, (100, 260), "SIMULATED EMBEDDED CONSOLE", 18, MUTED, True, True)
+    text(draw, (100, 330), "# uname -a", 25, WHITE, False, True)
+    text(draw, (100, 375), "[illustrative target information — no hardware identity]", 17, AMBER, False, True)
+    text(draw, (100, 450), "# find /proc/mount ...", 25, WHITE, False, True)
+    text(draw, (100, 495), "# pidin -F \"%a %n\"", 25, WHITE, False, True)
+    text(draw, (100, 575), "#", 25, GREEN, True, True)
+
+    text(draw, (1480, 205), "KALI LINUX HOST", 24, GREEN, True, False, "mm")
+    draw.rounded_rectangle((1140, 270, 1820, 600), 16, fill=(8,13,24), outline=(71,85,105), width=2)
+    text(draw, (1170, 320), "kiddy@linux-host:~/qnx-pathscope$", 21, GREEN, False, True)
+    text(draw, (1170, 375), "python3 -m pathscope validate", 22, WHITE, False, True)
+    text(draw, (1170, 420), "examples/registrations.json", 22, WHITE, False, True)
+    text(draw, (1170, 500), "PYTHON 3.10+ · Linux host", 20, MUTED, True, True)
+
+    draw.line((810, 475, 1110, 475), fill=CYAN, width=6)
+    draw.polygon([(1110,475),(1075,458),(1075,492)], fill=CYAN)
+    packet = int((t % 3.0) / 3.0 * 300)
+    rounded(draw, (820+packet, 448, 900+packet, 502), 8, (37,99,235), CYAN, 2)
+    text(draw, (860+packet, 475), "JSON", 16, WHITE, True, True, "mm")
+    text(draw, (960, 530), "SNAPSHOT TRANSFER", 18, CYAN, True, True, "mm")
+
+    text(draw, (70, 820), "1  Collect native target information", 27, CYAN, True)
+    text(draw, (1110, 820), "2  Transfer snapshot · 3  Analyze on Linux", 27, GREEN, True)
+    persistent_labels(draw, qnx=True)
 
 
 def scene_qnx_boot(draw, t, title):
     header(draw, title, 3)
-    terminal(draw, (70, 150, 1850, 900), [
-        ("QNX Neutrino 8.0 — simulated text console", CYAN),
-        ("Starting procnto...  [illustrative boot sequence]", MUTED),
-        ("Starting services...", MUTED),
-        ("", MUTED),
-        ("# uname -a", WHITE),
-        ("Illustrative output — target-dependent details omitted", AMBER),
-        ("#", WHITE),
-    ], BLUE, "QNX TARGET CONSOLE")
-    persistent_labels(draw, qnx=True)
+    draw.rounded_rectangle((70, 150, 1850, 900), 18, fill=(1,5,12), outline=(56,189,248), width=3)
+    text(draw, (110, 190), "SIMULATED QNX NEUTRINO 8.0 TARGET", 20, CYAN, True, True)
+    text(draw, (110, 260), "Starting procnto  ...", 23, MUTED, False, True)
+    text(draw, (110, 300), "Starting services  ...", 23, MUTED, False, True)
+    text(draw, (110, 355), "# uname -a", 27, WHITE, False, True)
+    text(draw, (110, 400), "Illustrative system information — omit hardware identity", 20, AMBER, False, True)
+    text(draw, (110, 470), "# find /proc/mount", 27, WHITE, False, True)
+    text(draw, (110, 515), "  -name '[-0-9]*,[-0-9]*,[-0-9]*,[-0-9]*,[-0-9]*'", 22, MUTED, False, True)
+    text(draw, (110, 555), "  -prune -print > mountpoints", 22, MUTED, False, True)
+    text(draw, (110, 625), "# cut -d, -f2 < mountpoints | sort -nu > pidlist", 25, WHITE, False, True)
+    text(draw, (110, 685), "# xargs -i pidin -p {} -F \"%a %n\" < pidlist", 25, WHITE, False, True)
+    text(draw, (110, 760), "#", 27, GREEN, True, True)
+    persistent_labels(draw, qnx=True, synthetic=True)
 
 
 def scene_qnx_inspection(draw, t, title):
     header(draw, title, 4)
     terminal(draw, (70, 150, 1050, 900), [
-        ("# find /proc/mount \\", WHITE),
-        ("  -name '[-0-9]*,[-0-9]*,[-0-9]*,[-0-9]*,[-0-9]*' \\", WHITE),
-        ("  -prune -print > mountpoints", WHITE),
+        ("# find /proc/mount -prune -print > mountpoints", WHITE),
         ("", MUTED),
         ("# cut -d, -f2 < mountpoints | sort -nu > pidlist", WHITE),
         ("", MUTED),
         ("# xargs -i pidin -p {} -F \"%a %n\" < pidlist", WHITE),
         ("", MUTED),
-        ("Synthetic example output", AMBER),
+        ("SYNTHETIC EXAMPLE OUTPUT", AMBER),
         ("42  before-manager", GREEN),
-    ], VIOLET, "NATIVE QNX DIAGNOSTIC WORKFLOW")
-    rounded(draw, (1100, 150, 1850, 900), 18, PANEL, (51, 65, 85), 2)
-    text(draw, (1128, 190), "Documentation chain", 24, WHITE, True)
-    chains = [("/proc/mount", "Mountpoint records"), ("mountpoints", "Extract process IDs"), ("PID 42", "pidin"), ("before-manager", "Process information")]
+    ], VIOLET, "SIMULATED QNX TARGET · NATIVE SHELL")
+
+    rounded(draw, (1100, 150, 1850, 900), 18, PANEL, (51,65,85), 2)
+    text(draw, (1128, 190), "Native evidence chain", 24, WHITE, True)
+    chains = [("/proc/mount", "pathname mountpoint records"), ("mountpoints", "path and PID metadata"), ("pidlist", "sorted process identifiers"), ("PID → pidin", "process information")]
     y = 260
+    phase = int((t % 4.0))
     for i, (a, b) in enumerate(chains):
-        rounded(draw, (1128, y, 1818, y + 95), 14, (30, 41, 59), VIOLET if i == 2 else (71, 85, 105), 2)
-        text(draw, (1150, y + 18), a, 24, CYAN if i == 0 else WHITE, True, True)
-        text(draw, (1150, y + 54), b, 20, MUTED)
+        color = CYAN if i <= phase else (71,85,105)
+        rounded(draw, (1128, y, 1818, y+95), 14, (30,41,59), color, 3)
+        text(draw,(1150,y+18),a,24,WHITE if i <= phase else MUTED,True,True)
+        text(draw,(1150,y+54),b,20,MUTED)
         y += 125
     persistent_labels(draw, qnx=True, synthetic=True)
 
 
 def scene_collection(draw, t, title):
     header(draw, title, 5)
-    stages = [
-        ("QNX target", VIOLET, 70),
-        ("qnx_snapshot.sh", BLUE, 500),
-        ("Snapshot JSON", CYAN, 930),
-        ("Linux host", GREEN, 1370),
-    ]
-    y = 330
-    for i, (name, color, x) in enumerate(stages):
-        rounded(draw, (x, y, x + 360 if i < 3 else x + 410, y + 170), 20, PANEL, color, 3)
-        text(draw, (x + (180 if i < 3 else 205), y + 85), name, 26, WHITE, True, True, "mm")
-        if i < 3:
-            draw.line((x + 360, y + 85, stages[i+1][2], y + 85), fill=(71, 85, 105), width=5)
-    text(draw, (70, 210), "/proc/mount  ·  pidin  ·  uname  ·  date", 24, MUTED, True, True)
-    rounded(draw, (70, 690, 1850, 820), 18, (54, 38, 19), AMBER, 2)
-    text(draw, (960, 755), "Collector implementation — QNX target execution pending validation", 25, AMBER, True, False, "mm")
-    persistent_labels(draw, synthetic=True)
+
+    rounded(draw, (70, 170, 610, 760), 22, (2,6,23), VIOLET, 3)
+    text(draw, (340, 215), "QNX TARGET", 26, VIOLET, True, False, "mm")
+    text(draw, (110, 300), "/proc/mount", 24, CYAN, True, True)
+    text(draw, (110, 350), "pidin", 24, CYAN, True, True)
+    text(draw, (110, 400), "uname · date", 24, CYAN, True, True)
+    text(draw, (110, 520), "NATIVE COLLECTION", 20, MUTED, True, True)
+
+    rounded(draw, (690, 170, 1230, 760), 22, PANEL, BLUE, 3)
+    text(draw, (960, 215), "SNAPSHOT", 26, BLUE, True, False, "mm")
+    rounded(draw, (760, 320, 1160, 590), 16, (8,13,24), (71,85,105), 2)
+    text(draw, (960, 355), "qnx_snapshot.sh", 22, WHITE, True, True, "mm")
+    text(draw, (960, 420), "mount_status", 19, GREEN, False, True, "mm")
+    text(draw, (960, 460), "processes", 19, GREEN, False, True, "mm")
+    text(draw, (960, 500), "host · collection", 19, GREEN, False, True, "mm")
+
+    rounded(draw, (1310, 170, 1850, 760), 22, (17,24,39), GREEN, 3)
+    text(draw, (1580, 215), "KALI WORKSTATION", 26, GREEN, True, False, "mm")
+    text(draw, (1350, 320), "qnx snapshot JSON", 22, CYAN, False, True)
+    text(draw, (1350, 390), "transfer to host", 22, WHITE, False, True)
+    text(draw, (1350, 460), "PathScope analysis", 22, WHITE, False, True)
+
+    packet = int((t % 3.0) / 3.0 * 5)
+    xx = 610 + packet * 120
+    draw.line((610,470,1310,470),fill=(71,85,105),width=7)
+    rounded(draw,(xx-55,445,xx+55,495),10,(37,99,235),CYAN,2)
+    text(draw,(xx,470),"JSON",16,WHITE,True,True,"mm")
+
+    rounded(draw, (70, 810, 1850, 900), 18, (54,38,19), AMBER, 2)
+    text(draw, (960,855), "Collector implementation — QNX target execution pending validation",25,AMBER,True,False,"mm")
+    persistent_labels(draw, qnx=True, synthetic=True)
 
 
 def scene_linux(draw, t, title):
     header(draw, title, 6)
-    terminal(draw, (70, 150, 1850, 900), [
-        ("dev@linux-host:~/qnx-pathscope$ ls", GREEN),
+    draw.rounded_rectangle((70,150,1850,900),18,fill=(7,12,22),outline=(52,211,153),width=3)
+    text(draw,(110,190),"KALI LINUX · DEVELOPMENT WORKSTATION",20,GREEN,True,True)
+
+    visible = min(11, 2 + int(t * 1.6))
+    lines = [
+        ("kiddy@linux-host:~/qnx-pathscope$ ls", GREEN),
         ("qnx_pathscope  pathscope  collector  examples  tests  docs", WHITE),
         ("", MUTED),
-        ("dev@linux-host:~/qnx-pathscope$ python3 -m pathscope validate examples/registrations.json", GREEN),
+        ("kiddy@linux-host:~/qnx-pathscope$ python3 -m pathscope validate examples/registrations.json", GREEN),
         ("Validated 3 registrations in examples/registrations.json", CYAN),
         ("", MUTED),
-        ("dev@linux-host:~/qnx-pathscope$ python3 -m pathscope trace /dev/diag/log \\", GREEN),
+        ("kiddy@linux-host:~/qnx-pathscope$ python3 -m pathscope trace /dev/diag/log", GREEN),
         ("  --registrations examples/registrations.json --format terminal", GREEN),
         ("", MUTED),
-        ("Candidate: /dev/diag/log — log-manager — Evidence: DECLARED", WHITE),
+        ("/dev/diag/log  log-manager  Evidence: DECLARED", WHITE),
         ("Status: candidate_inferred  ·  Likely candidate: log-manager", AMBER),
         ("Guarantee: none", RED),
-    ], GREEN, "LINUX HOST · KALI TERMINAL")
+    ]
+    yy=260
+    for i,(line,color) in enumerate(lines[:visible]):
+        text(draw,(110,yy),line,21,color,False,True)
+        yy += 47
+
+    rounded(draw,(1110,690,1810,850),14,(17,24,39),(71,85,105),2)
+    text(draw,(1135,720),"Model behavior",18,MUTED,True,True)
+    text(draw,(1135,765),"Longest matching prefix → exact candidate",20,WHITE,True,True)
+    text(draw,(1135,805),"No routing guarantee",20,RED,True,True)
     persistent_labels(draw)
 
 
