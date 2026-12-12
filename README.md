@@ -17,6 +17,50 @@
 
 ---
 
+<p align="center">
+  <img src="docs/assets/qnx-pathscope-flow.svg" alt="Animated QNX PathScope data pipeline" width="100%">
+</p>
+
+<details open>
+<summary><strong>Terminal preview</strong></summary>
+
+```text
+$ python3 -m pathscope trace /dev/diag/log --format terminal
+
+QNX PATHSPACE ANALYSIS
+
+Requested path:
+  /dev/diag/log
+
+Candidate registrations:
+  /dev/diag/log
+  Manager: log-manager
+  Evidence: DECLARED
+
+Resolution:
+  Status: candidate_inferred
+  Likely candidate: log-manager
+  Guarantee: none
+  Reason: exact or longest-prefix candidate; live validation required
+
+Conflicts:
+  nested_registration — /dev/diag/log overlaps /dev/diag
+
+Unknown:
+  runtime server response · file type · mount pass-through behavior
+```
+
+</details>
+
+<table>
+<tr>
+<td align="center"><strong>Strict parsing</strong><br><sub>JSON only · malformed input rejected</sub></td>
+<td align="center"><strong>Stdlib-only</strong><br><sub>no third-party runtime dependency</sub></td>
+<td align="center"><strong>Transparent evidence</strong><br><sub>declared · observed · inferred · unknown</sub></td>
+<td align="center"><strong>Three report formats</strong><br><sub>terminal · JSON · HTML</sub></td>
+</tr>
+</table>
+
 ## The problem
 
 On QNX Neutrino, more than one registration can belong to the same pathname namespace. Prefixes, exact paths, priorities, mount information, process state, flags, and live server behavior can affect which Resource Manager is relevant.
