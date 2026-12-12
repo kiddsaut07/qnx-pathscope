@@ -1,0 +1,14 @@
+{
+  "schema": "qnx-pathscope/snapshot-v1",
+  "fixture_type": "simulated",
+  "captured_at": "fixture-only",
+  "host": {"uname": "simulated QNX 8.0 snapshot"},
+  "collection": {"mount_status": "ok", "pidin_status": "ok", "uname_status": "ok", "time_status": "ok", "errors": ""},
+  "mount_entries": [
+    {"path": "/dev/x", "pid": 42, "manager": "before-manager", "raw": "simulated mount entry", "evidence": "OBSERVED"}
+  ],
+  "processes": [
+    {"pid": 42, "name": "before-manager", "raw": "42 before-manager", "evidence": "OBSERVED"}
+  ],
+  "pidin": "42 before-manager"
+}

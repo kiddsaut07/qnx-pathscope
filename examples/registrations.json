@@ -1,0 +1,8 @@
+{
+  "schema": "qnx-pathscope/registrations-v1",
+  "registrations": [
+    {"path": "/dev", "manager": "devc-general", "flags": ["DIR"], "source": "declared_example"},
+    {"path": "/dev/diag", "manager": "diag-manager", "flags": ["DIR"], "source": "declared_example"},
+    {"path": "/dev/diag/log", "manager": "log-manager", "flags": [], "source": "declared_example"}
+  ]
+}

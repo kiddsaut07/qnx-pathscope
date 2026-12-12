@@ -1,0 +1,9 @@
+{
+  "schema": "qnx-pathscope/registrations-v1",
+  "fixture_type": "simulated",
+  "registrations": [
+    {"path": "/dev/x", "manager": "before-manager", "flags": ["BEFORE"], "source": "declared_fixture", "evidence": "DECLARED"},
+    {"path": "/dev/x", "manager": "normal-manager", "flags": [], "source": "declared_fixture", "evidence": "DECLARED"},
+    {"path": "/dev/x", "manager": "after-manager", "flags": ["AFTER"], "source": "declared_fixture", "evidence": "DECLARED"}
+  ]
+}

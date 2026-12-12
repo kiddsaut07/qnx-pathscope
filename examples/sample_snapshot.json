@@ -1,0 +1,20 @@
+{
+  "schema": "qnx-pathscope/snapshot-v1",
+  "captured_at": "example-only",
+  "host": {"uname": "example QNX snapshot"},
+  "mount_entries": [
+    {"path": "/dev", "pid": 42, "manager": "devc-general", "raw": "example-only mount entry", "evidence": "OBSERVED"},
+    {"path": "/dev/diag", "pid": 84, "manager": "diag-manager", "raw": "example-only mount entry", "evidence": "OBSERVED"}
+  ],
+  "processes": [
+    {"pid": 42, "name": "devc-general", "raw": "42 devc-general", "evidence": "OBSERVED"},
+    {"pid": 84, "name": "diag-manager", "raw": "84 diag-manager", "evidence": "OBSERVED"}
+  ],
+  "pidin": "42 devc-general\n84 diag-manager",
+  "collection": {"mount_status": "ok", "pidin_status": "ok", "uname_status": "ok", "time_status": "ok", "errors": ""},
+  "provenance": {
+    "process": "simulated",
+    "details": "This snapshot was generated as a simulated example."
+  },
+  "simulation": true
+}

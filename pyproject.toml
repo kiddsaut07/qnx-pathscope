@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx-pathscope"
+version = "0.1.0"
+description = "QNX pathname-space snapshot analyzer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.scripts]
+pathscope = "pathscope.cli:main"
+
+[tool.setuptools]
+packages = ["pathscope"]
